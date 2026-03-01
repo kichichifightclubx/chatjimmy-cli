@@ -42,7 +42,7 @@ func main() {
 				enc.SetEscapeHTML(false)
 				_ = enc.Encode(out)
 			} else {
-				fmt.Printf("chatjimmy version %s (%s)\n", Version, Version)
+				fmt.Printf("chatjimmy version %s\n", Version)
 			}
 			os.Exit(0)
 		}
