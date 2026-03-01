@@ -44,8 +44,8 @@ func New(baseURL string, timeoutSec int) *Client {
 }
 
 // Chat sends a chat request and returns the full response (buffered).
-func (c *Client) Chat(messages []Message, systemPrompt string, topK int) (*ChatResponse, error) {
-	req, _ := http.NewRequest(http.MethodPost, c.BaseURL+"/api/chat", c.buildRequest(messages, systemPrompt, topK, nil))
+func (c *Client) Chat(messages []Message, systemPrompt string, topK int, attachment *Attachment) (*ChatResponse, error) {
+	req, _ := http.NewRequest(http.MethodPost, c.BaseURL+"/api/chat", c.buildRequest(messages, systemPrompt, topK, attachment))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("User-Agent", userAgent)
 	resp, err := c.HTTP.Do(req)
@@ -61,8 +61,8 @@ func (c *Client) Chat(messages []Message, systemPrompt string, topK int) (*ChatR
 }
 
 // ChatStream sends a chat request and streams the response, calling onChunk for each text chunk.
-func (c *Client) ChatStream(messages []Message, systemPrompt string, topK int, onChunk func(string)) (*ChatResponse, error) {
-	req, _ := http.NewRequest(http.MethodPost, c.BaseURL+"/api/chat", c.buildRequest(messages, systemPrompt, topK, nil))
+func (c *Client) ChatStream(messages []Message, systemPrompt string, topK int, attachment *Attachment, onChunk func(string)) (*ChatResponse, error) {
+	req, _ := http.NewRequest(http.MethodPost, c.BaseURL+"/api/chat", c.buildRequest(messages, systemPrompt, topK, attachment))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("User-Agent", userAgent)
 	httpClient := *c.HTTP

@@ -10,6 +10,7 @@ Provide a Cursor Agent Skill that teaches the AI when and how to use `chatjimmy-
 - Quick prompts from the terminal
 - Interactive chat sessions
 - Streaming responses
+- File attachment as context (--file)
 - Health checks and model listing
 
 ## 2. Skill Metadata
@@ -28,6 +29,7 @@ description: Use the chatjimmy-cli tool for fast, no-auth prompting against chat
 - User asks to "prompt chatjimmy" or "ask chatjimmy"
 - User wants a quick AI response from the terminal
 - User needs to script or pipe prompts
+- User wants **one-line command prompts** (use `ask` or `stream`, not bare `chatjimmy`)
 - User mentions "chatjimmy" or "Taalas HC1"
 - User wants fast inference without API key setup
 
@@ -42,13 +44,16 @@ description: Use the chatjimmy-cli tool for fast, no-auth prompting against chat
 
 | Task | Command |
 |------|---------|
-| Single question | `chatjimmy ask "What is recursion?"` |
+| **One-line prompt** (single-turn) | `chatjimmy ask "What is recursion?"` |
+| **One-line prompt** (streaming) | `chatjimmy stream "Write a haiku"` |
 | Interactive session | `chatjimmy` (then type prompts) |
-| Stream tokens | `chatjimmy stream "Write a haiku"` |
 | With system prompt | `chatjimmy ask "Explain X" --system "You are a tutor"` |
+| **With file context** | `chatjimmy ask "Summarize this" --file doc.txt` |
 | Show stats | `chatjimmy ask "Hi" --stats` |
 | Health check | `chatjimmy health` |
 | List models | `chatjimmy models` |
+
+**One-line mode**: Use `ask` or `stream` for one-shot prompts. Bare `chatjimmy` (no subcommand) always starts the interactive REPL and does not accept a prompt as an argument.
 
 ### 3.4 Piping & Scripting
 
@@ -62,7 +67,17 @@ Summarize this concept: ...
 EOF
 ```
 
-### 3.5 Known Limits
+### 3.5 File Attachment
+
+```bash
+# Attach a text file as context (--file / -f)
+chatjimmy ask "Summarize this document" --file doc.txt
+chatjimmy stream "What are the key points?" -f report.md
+```
+
+Text files are read as UTF-8 and sent to the API. Respects the ~6,064 prefill token limit.
+
+### 3.6 Known Limits
 
 - Input: ~6,064 prefill tokens
 - Output: ~1,200–2,400 tokens typical (EOS)
@@ -88,9 +103,10 @@ description: Use chatjimmy-cli for fast, no-auth prompting against chatjimmy.ai 
 
 ## Quick Start
 
-Single question:
+**One-line prompts** (use `ask` or `stream`; bare `chatjimmy` always goes interactive):
 \`\`\`bash
 chatjimmy ask "What is recursion?"
+chatjimmy stream "Write a haiku"
 \`\`\`
 
 Interactive mode:
@@ -116,8 +132,16 @@ chatjimmy stream "Write a haiku about code"
 ## Flags
 
 - `--system <prompt>` — System prompt
+- `--file` / `-f` — Attach text file as context (ask, stream)
 - `--stats` — Print inference stats (decode_rate, ttft)
 - `--timeout N` — Timeout in seconds (default 30)
+
+## File Attachment
+
+\`\`\`bash
+chatjimmy ask "Summarize this" --file doc.txt
+chatjimmy stream "Key points?" -f report.md
+\`\`\`
 
 ## Limits
 
@@ -135,4 +159,4 @@ chatjimmy stream "Write a haiku about code"
 
 - Update skill when new commands are added
 - Keep `--stats` and limits in sync with API
-- Add examples for new use cases (e.g. `--attach` when implemented)
+- Add examples for new use cases

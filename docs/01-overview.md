@@ -45,7 +45,9 @@
 
 ## 3. Data Flow
 
-### 3.1 Ask (Single Turn)
+### 3.1 Ask (Single Turn) — One-Line Mode
+
+One-shot prompts use `ask` or `stream`; bare `chatjimmy` always starts interactive REPL.
 
 ```
 User: chatjimmy ask "What is recursion?"

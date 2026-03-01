@@ -35,6 +35,25 @@ Golang-based CLI for [chatjimmy.ai](https://chatjimmy.ai) — Taalas HC1 inferen
 | `chatjimmy models` | List models |
 | `chatjimmy --version` | Print version |
 
+### One-Line Prompts
+
+Use `ask` or `stream` for one-shot prompts. Bare `chatjimmy` always starts interactive mode.
+
+```bash
+chatjimmy ask "What is recursion?"
+chatjimmy stream "Write a haiku"
+echo "prompt" | chatjimmy ask -
+```
+
+### File Attachment
+
+Attach a text file as context with `--file` / `-f`:
+
+```bash
+chatjimmy ask "Summarize this" --file doc.txt
+chatjimmy stream "Key points?" -f report.md
+```
+
 ### References
 
 - [chatjimmy-api](https://github.com/0xMH/chatjimmy-api) — Python API wrapper

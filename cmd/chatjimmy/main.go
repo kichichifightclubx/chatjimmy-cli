@@ -4,7 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/client"
 	"github.com/kichichifightclubx/chatjimmy-cli/internal/commands"
 	"github.com/kichichifightclubx/chatjimmy-cli/internal/config"
 	"github.com/spf13/cobra"
@@ -52,7 +54,7 @@ func main() {
 	askCmd := &cobra.Command{
 		Use:   "ask [prompt]",
 		Short: "Single-turn question",
-		Long:  "Send a single prompt and print the response. Use - to read from stdin.",
+		Long:  "Send a single prompt and print the response. Use - to read from stdin. Use --file to attach a text file as context.",
 		Args:  cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			prompt := ""
@@ -61,11 +63,17 @@ func main() {
 			}
 			system, _ := cmd.Flags().GetString("system")
 			topK, _ := cmd.Flags().GetInt("top-k")
-			return commands.RunAskWithOptions(cfg, prompt, system, topK)
+			filePath, _ := cmd.Flags().GetString("file")
+			attachment, err := loadAttachment(filePath)
+			if err != nil {
+				return err
+			}
+			return commands.RunAskWithOptions(cfg, prompt, system, topK, attachment)
 		},
 	}
 	askCmd.Flags().String("system", "", "System prompt")
 	askCmd.Flags().Int("top-k", 8, "Top-K sampling")
+	askCmd.Flags().StringP("file", "f", "", "Attach a text file as context")
 
 	chatCmd := &cobra.Command{
 		Use:   "chat",
@@ -83,12 +91,18 @@ func main() {
 	streamCmd := &cobra.Command{
 		Use:   "stream [prompt]",
 		Short: "Stream response",
-		Long:  "Stream the response token-by-token.",
+		Long:  "Stream the response token-by-token. Use --file to attach a text file as context.",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return commands.RunStream(cfg, args[0])
+			filePath, _ := cmd.Flags().GetString("file")
+			attachment, err := loadAttachment(filePath)
+			if err != nil {
+				return err
+			}
+			return commands.RunStream(cfg, args[0], attachment)
 		},
 	}
+	streamCmd.Flags().StringP("file", "f", "", "Attach a text file as context")
 
 	healthCmd := &cobra.Command{
 		Use:   "health",
@@ -112,4 +126,20 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+// loadAttachment reads a file and returns an Attachment, or nil if path is empty.
+func loadAttachment(path string) (*client.Attachment, error) {
+	if path == "" {
+		return nil, nil
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read file %s: %w", path, err)
+	}
+	return &client.Attachment{
+		Name:    filepath.Base(path),
+		Size:    len(data),
+		Content: string(data),
+	}, nil
 }

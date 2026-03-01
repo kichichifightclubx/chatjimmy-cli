@@ -26,7 +26,7 @@ func RunChat(cfg *config.Config, systemPrompt string, topK int) error {
 			continue
 		}
 		messages = append(messages, client.Message{Role: "user", Content: line})
-		resp, err := cl.Chat(messages, systemPrompt, topK)
+		resp, err := cl.Chat(messages, systemPrompt, topK, nil)
 		if err != nil {
 			return err
 		}

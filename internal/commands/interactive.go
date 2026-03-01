@@ -69,7 +69,7 @@ func RunInteractive(cfg *config.Config) error {
 		}
 		if strings.HasPrefix(line, "stream ") {
 			prompt := strings.TrimSpace(line[7:])
-			if err := RunStream(cfg, prompt); err != nil {
+			if err := RunStream(cfg, prompt, nil); err != nil {
 				fmt.Fprintf(os.Stderr, "error: %v\n", err)
 			}
 			fmt.Fprint(os.Stderr, "\nchatjimmy> ")
@@ -82,9 +82,9 @@ func RunInteractive(cfg *config.Config) error {
 		var resp *client.ChatResponse
 		var err error
 		if cfg.NoStream {
-			resp, err = cl.Chat(messages, "", 8)
+			resp, err = cl.Chat(messages, "", 8, nil)
 		} else {
-			resp, err = cl.ChatStream(messages, "", 8, func(s string) {
+			resp, err = cl.ChatStream(messages, "", 8, nil, func(s string) {
 				fmt.Print(s)
 			})
 		}

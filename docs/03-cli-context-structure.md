@@ -151,9 +151,9 @@ rootCmd.Version = Version
 | Command | Short | Description |
 |---------|-------|-------------|
 | `chatjimmy` | — | Start interactive REPL (default) |
-| `chatjimmy ask <prompt>` | — | Single-turn question; prints response |
+| `chatjimmy ask <prompt> [--file PATH]` | `-f` | Single-turn question; optional file attachment |
 | `chatjimmy chat [--system <prompt>] [--top-k N]` | — | Multi-turn chat (stdin or args) |
-| `chatjimmy stream <prompt>` | `-s` | Stream response token-by-token |
+| `chatjimmy stream <prompt> [--file PATH]` | `-f` | Stream response; optional file attachment |
 | `chatjimmy health` | — | Check API health |
 | `chatjimmy models` | — | List available models |
 | `chatjimmy --version` | `-v` | Print version |
@@ -215,6 +215,40 @@ When `--json` is set, commands emit structured JSON to stdout instead of human-r
 - JSON is written to stdout; logs/errors remain on stderr.
 - When `--json` is used, suppress logo and other non-JSON output.
 
+### 6.6 One-Line Mode (Non-Interactive)
+
+For one-shot prompts without entering interactive mode, use `ask` or `stream`:
+
+```bash
+# Single-turn (buffered or streaming)
+chatjimmy ask "What is recursion?"
+
+# Streaming response
+chatjimmy stream "Write a haiku"
+```
+
+**Note**: Running `chatjimmy` with no subcommand always starts the interactive REPL; it does not accept a prompt as a positional argument. Use `ask` or `stream` for one-line usage.
+
+**Stdin**: `ask` accepts `-` to read the prompt from stdin:
+
+```bash
+echo "What is recursion?" | chatjimmy ask -
+```
+
+### 6.7 File Attachment (--file / -f)
+
+Attach a text file as context for `ask` and `stream`. The file content is sent to the API as an attachment alongside your prompt.
+
+```bash
+# Summarize a file
+chatjimmy ask "Summarize this document" --file doc.txt
+
+# Stream response with file context
+chatjimmy stream "What are the key points?" -f report.md
+```
+
+The API expects `{name, size, content}` (see [02-api-reference](02-api-reference.md)). Text files are read as UTF-8. Respects the ~6,064 prefill token limit.
+
 ---
 
 ## 7. Summary Checklist
@@ -228,3 +262,4 @@ When `--json` is set, commands emit structured JSON to stdout instead of human-r
 | `--version` flag | Design |
 | Command menu (help + interactive) | Design |
 | `--json` output for scripting | Design |
+| `--file` / `-f` attachment for ask/stream | Implemented |

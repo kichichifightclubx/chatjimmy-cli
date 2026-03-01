@@ -10,7 +10,7 @@ import (
 )
 
 // RunStream executes the stream command: stream response token-by-token.
-func RunStream(cfg *config.Config, prompt string) error {
+func RunStream(cfg *config.Config, prompt string, attachment *client.Attachment) error {
 	if prompt == "" {
 		return fmt.Errorf("prompt is required")
 	}
@@ -22,9 +22,9 @@ func RunStream(cfg *config.Config, prompt string) error {
 	var err error
 	if cfg.JSON {
 		// With --json, buffer and output as single JSON object (same as ask)
-		resp, err = cl.Chat(messages, "", 8)
+		resp, err = cl.Chat(messages, "", 8, attachment)
 	} else {
-		resp, err = cl.ChatStream(messages, "", 8, func(s string) {
+		resp, err = cl.ChatStream(messages, "", 8, attachment, func(s string) {
 			fmt.Print(s)
 		})
 	}

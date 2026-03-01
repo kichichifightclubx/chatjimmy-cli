@@ -37,9 +37,9 @@ func RunAsk(cfg *config.Config, prompt string) error {
 	var resp *client.ChatResponse
 	var err error
 	if cfg.NoStream {
-		resp, err = cl.Chat(messages, "", 8)
+		resp, err = cl.Chat(messages, "", 8, nil)
 	} else {
-		resp, err = cl.ChatStream(messages, "", 8, func(s string) {
+		resp, err = cl.ChatStream(messages, "", 8, nil, func(s string) {
 			fmt.Print(s)
 		})
 	}
@@ -55,8 +55,8 @@ func RunAsk(cfg *config.Config, prompt string) error {
 	return nil
 }
 
-// RunAskWithOptions runs ask with system prompt and top-k.
-func RunAskWithOptions(cfg *config.Config, prompt, systemPrompt string, topK int) error {
+// RunAskWithOptions runs ask with system prompt, top-k, and optional file attachment.
+func RunAskWithOptions(cfg *config.Config, prompt, systemPrompt string, topK int, attachment *client.Attachment) error {
 	if prompt == "" || prompt == "-" {
 		data, err := io.ReadAll(os.Stdin)
 		if err != nil {
@@ -78,11 +78,11 @@ func RunAskWithOptions(cfg *config.Config, prompt, systemPrompt string, topK int
 	var err error
 	if cfg.JSON {
 		// With --json, don't stream tokens to stdout; buffer and output as JSON
-		resp, err = cl.Chat(messages, systemPrompt, topK)
+		resp, err = cl.Chat(messages, systemPrompt, topK, attachment)
 	} else if cfg.NoStream {
-		resp, err = cl.Chat(messages, systemPrompt, topK)
+		resp, err = cl.Chat(messages, systemPrompt, topK, attachment)
 	} else {
-		resp, err = cl.ChatStream(messages, systemPrompt, topK, func(s string) {
+		resp, err = cl.ChatStream(messages, systemPrompt, topK, attachment, func(s string) {
 			fmt.Print(s)
 		})
 	}
