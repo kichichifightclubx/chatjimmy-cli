@@ -1,4 +1,4 @@
-module github.com/morpheum-labs/chatjimmy-cli
+module github.com/kichichifightclubx/chatjimmy-cli
 
 go 1.21
 

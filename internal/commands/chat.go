@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/morpheum-labs/chatjimmy-cli/internal/client"
-	"github.com/morpheum-labs/chatjimmy-cli/internal/config"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/client"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/config"
 )
 
 // RunChat runs multi-turn chat: reads from stdin or prompts interactively.

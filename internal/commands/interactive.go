@@ -6,9 +6,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/morpheum-labs/chatjimmy-cli/internal/client"
-	"github.com/morpheum-labs/chatjimmy-cli/internal/config"
-	"github.com/morpheum-labs/chatjimmy-cli/pkg/ui"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/client"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/config"
+	"github.com/kichichifightclubx/chatjimmy-cli/pkg/ui"
 )
 
 // RunInteractive starts the REPL.

@@ -2,12 +2,15 @@
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS := -s -w -X main.Version=$(VERSION)
+BINDIR ?= $(HOME)/go/bin
 
 build:
 	go build -ldflags "$(LDFLAGS)" -o chatjimmy ./cmd/chatjimmy
 
 install: build
-	go install -ldflags "$(LDFLAGS)" ./cmd/chatjimmy
+	@mkdir -p "$(BINDIR)"
+	install -m 755 chatjimmy "$(BINDIR)/chatjimmy"
+	@echo "Installed to $(BINDIR)/chatjimmy"
 
 clean:
 	rm -f chatjimmy

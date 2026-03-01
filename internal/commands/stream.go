@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/morpheum-labs/chatjimmy-cli/internal/client"
-	"github.com/morpheum-labs/chatjimmy-cli/internal/config"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/client"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/config"
 )
 
 // RunStream executes the stream command: stream response token-by-token.

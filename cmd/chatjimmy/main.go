@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/morpheum-labs/chatjimmy-cli/internal/commands"
-	"github.com/morpheum-labs/chatjimmy-cli/internal/config"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/commands"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/config"
 	"github.com/spf13/cobra"
 )
 

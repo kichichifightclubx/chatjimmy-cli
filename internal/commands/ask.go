@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/morpheum-labs/chatjimmy-cli/internal/client"
-	"github.com/morpheum-labs/chatjimmy-cli/internal/config"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/client"
+	"github.com/kichichifightclubx/chatjimmy-cli/internal/config"
 )
 
 // askJSONOutput is the JSON structure for ask --json.
